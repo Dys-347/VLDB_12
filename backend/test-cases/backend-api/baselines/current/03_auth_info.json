@@ -1,0 +1,78 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "userId": "system",
+    "user_id": "system",
+    "username": "system",
+    "workspaceId": "e3dea0f5-37f2-4d79-ae58-490af3228070",
+    "workspace_id": "e3dea0f5-37f2-4d79-ae58-490af3228070",
+    "orgId": "group-hbgc",
+    "org_id": "group-hbgc",
+    "permission": {
+      "level": 1,
+      "levelName": "集团级管理员",
+      "scopeLevel": "GROUP",
+      "scope_level": "GROUP",
+      "orgName": "group-hbgc",
+      "dataScope": "集团内全部项目、标段、设备、地图和资源",
+      "accessibleSections": [
+        "section1",
+        "section2"
+      ],
+      "accessibleProjects": [
+        "mayangbei"
+      ]
+    },
+    "permissions": [
+      "device:edit",
+      "device:view",
+      "flight:edit",
+      "flight:push",
+      "flight:view",
+      "live:push",
+      "live:view",
+      "media:export",
+      "media:view",
+      "project:edit",
+      "project:view",
+      "report:export",
+      "report:view",
+      "section:edit",
+      "section:view",
+      "user:add",
+      "user:delete",
+      "user:list",
+      "user:update"
+    ],
+    "projects": [
+      {
+        "id": "mayangbei",
+        "name": "麻阳北高速项目",
+        "type": "project",
+        "workspaceId": "e3dea0f5-37f2-4d79-ae58-490af3228070",
+        "children": [
+          {
+            "id": "section1",
+            "name": "麻阳北一标",
+            "type": "section",
+            "projectId": "mayangbei"
+          },
+          {
+            "id": "section2",
+            "name": "麻阳北二标",
+            "type": "section",
+            "projectId": "mayangbei"
+          }
+        ]
+      }
+    ],
+    "projectIds": [
+      "mayangbei"
+    ],
+    "sectionIds": [
+      "section1",
+      "section2"
+    ]
+  }
+}

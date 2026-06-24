@@ -1,0 +1,33 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": [
+    {
+      "id": "group-hbgc",
+      "name": "湖北高创工程咨询有限公司",
+      "type": "group",
+      "children": [
+        {
+          "id": "mayangbei",
+          "name": "麻阳北高速项目",
+          "type": "project",
+          "workspaceId": "e3dea0f5-37f2-4d79-ae58-490af3228070",
+          "children": [
+            {
+              "id": "section1",
+              "name": "麻阳北一标",
+              "type": "section",
+              "projectId": "mayangbei"
+            },
+            {
+              "id": "section2",
+              "name": "麻阳北二标",
+              "type": "section",
+              "projectId": "mayangbei"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

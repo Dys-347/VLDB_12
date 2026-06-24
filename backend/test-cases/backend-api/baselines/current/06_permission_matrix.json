@@ -1,0 +1,147 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "集团级管理员": [
+      {
+        "module": "flight",
+        "view": true,
+        "edit": true,
+        "delete": true,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "media",
+        "view": true,
+        "edit": true,
+        "delete": true,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "project",
+        "view": true,
+        "edit": true,
+        "delete": true,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "report",
+        "view": true,
+        "edit": true,
+        "delete": true,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "section",
+        "view": true,
+        "edit": true,
+        "delete": true,
+        "export": true,
+        "approve": true,
+        "push": true
+      }
+    ],
+    "项目级管理员": [
+      {
+        "module": "flight",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "media",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "project",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "report",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": true,
+        "approve": true,
+        "push": true
+      },
+      {
+        "module": "section",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": true,
+        "approve": true,
+        "push": true
+      }
+    ],
+    "标段级管理员": [
+      {
+        "module": "flight",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": false,
+        "approve": false,
+        "push": false
+      },
+      {
+        "module": "media",
+        "view": true,
+        "edit": true,
+        "delete": false,
+        "export": false,
+        "approve": false,
+        "push": false
+      },
+      {
+        "module": "project",
+        "view": true,
+        "edit": false,
+        "delete": false,
+        "export": false,
+        "approve": false,
+        "push": false
+      },
+      {
+        "module": "report",
+        "view": true,
+        "edit": false,
+        "delete": false,
+        "export": false,
+        "approve": false,
+        "push": false
+      },
+      {
+        "module": "section",
+        "view": true,
+        "edit": false,
+        "delete": false,
+        "export": false,
+        "approve": false,
+        "push": false
+      }
+    ]
+  }
+}

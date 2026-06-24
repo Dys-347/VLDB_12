@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+.agents/
+.env
+.env.*
+!.env.example
+*.log
+vite-*.log
+coverage/
+.DS_Store

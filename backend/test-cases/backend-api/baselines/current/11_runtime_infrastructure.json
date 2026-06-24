@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "mysql": true,
+    "redis": true,
+    "mqtt": true,
+    "djiPublish": false,
+    "mode": "mvp-dry-run"
+  }
+}

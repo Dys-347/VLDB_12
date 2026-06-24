@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+  <Code>MirrorFailed</Code>
+  <Message>Error status : 403 from mirror host, should return 200 OK.</Message>
+  <RequestId>6A3A9198708A5D36337A5B86</RequestId>
+  <HostId>hz-dji-official-fe-prod.oss-cn-hangzhou.aliyuncs.com</HostId>
+  <EC>0041-00000101</EC>
+  <RecommendDoc>https://api.aliyun.com/troubleshoot?q=0041-00000101</RecommendDoc>
+</Error>

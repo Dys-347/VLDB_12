@@ -1,0 +1,551 @@
+[
+  {
+    "id": "health",
+    "name": "Backend health reads the current database",
+    "method": "GET",
+    "path": "/sys/api/v1/health",
+    "expect": {
+      "code": 0,
+      "equals": {
+        "data.status": "UP"
+      },
+      "min": {
+        "data.database.biz_project": 1
+      }
+    }
+  },
+  {
+    "id": "auth_login",
+    "name": "Default local admin can log in during MVP bootstrap",
+    "method": "POST",
+    "path": "/auth/login",
+    "body": {
+      "username": "system",
+      "password": "change-me"
+    },
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.token",
+        "data.workspaceId",
+        "data.permission"
+      ],
+      "equals": {
+        "data.username": "system",
+        "data.workspaceId": "e3dea0f5-37f2-4d79-ae58-490af3228070"
+      }
+    }
+  },
+  {
+    "id": "auth_info",
+    "name": "Token returns scoped user information",
+    "method": "GET",
+    "path": "/auth/info",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.permission",
+        "data.projects",
+        "data.sectionIds"
+      ],
+      "equals": {
+        "data.username": "system"
+      }
+    }
+  },
+  {
+    "id": "auth_login_project_admin",
+    "name": "Project-level admin is scoped to mayangbei only",
+    "method": "POST",
+    "path": "/auth/login",
+    "saveToken": true,
+    "body": {
+      "username": "admin1",
+      "password": "change-me"
+    },
+    "expect": {
+      "code": 0,
+      "equals": {
+        "data.username": "admin1",
+        "data.permission.scopeLevel": "PROJECT",
+        "data.permission.accessibleProjects.0": "mayangbei"
+      }
+    }
+  },
+  {
+    "id": "permission_org",
+    "name": "Organization tree reflects group/project/section seed data",
+    "method": "GET",
+    "path": "/permission/org",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.0.children.0.children"
+      ],
+      "equals": {
+        "data.0.id": "group-hbgc",
+        "data.0.children.0.id": "mayangbei"
+      }
+    }
+  },
+  {
+    "id": "permission_people",
+    "name": "People endpoint returns a list",
+    "method": "GET",
+    "path": "/permission/people",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "list"
+      }
+    }
+  },
+  {
+    "id": "permission_matrix",
+    "name": "Permission matrix returns role keyed data",
+    "method": "GET",
+    "path": "/permission/matrix",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "dict"
+      }
+    }
+  },
+  {
+    "id": "business_projects_scoped",
+    "name": "Business projects are scoped by the authenticated user",
+    "method": "GET",
+    "path": "/business/projects",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "list"
+      },
+      "equals": {
+        "data.0.projectId": "mayangbei"
+      }
+    }
+  },
+  {
+    "id": "business_dashboard_summary",
+    "name": "Business dashboard summary is available for scoped projects",
+    "method": "GET",
+    "path": "/business/dashboard/summary",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.projectCount",
+        "data.riskProjects"
+      ]
+    }
+  },
+  {
+    "id": "device_list",
+    "name": "Device list works even before real docks are bound",
+    "method": "GET",
+    "path": "/manage/api/v1/devices/e3dea0f5-37f2-4d79-ae58-490af3228070/devices",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "list"
+      }
+    }
+  },
+  {
+    "id": "device_detail_unknown",
+    "name": "Unknown device detail does not invent database fields",
+    "method": "GET",
+    "path": "/manage/api/v1/devices/e3dea0f5-37f2-4d79-ae58-490af3228070/devices/TEST-DEVICE-SN",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "dict"
+      }
+    }
+  },
+  {
+    "id": "live_capacity",
+    "name": "Live capacity endpoint works before real stream capacity is reported",
+    "method": "GET",
+    "path": "/manage/api/v1/live/capacity?workspace_id=e3dea0f5-37f2-4d79-ae58-490af3228070",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "list"
+      }
+    }
+  },
+  {
+    "id": "live_start_dry_run",
+    "name": "Live start remains dry-run until publishing is explicitly enabled",
+    "method": "GET",
+    "path": "/manage/api/v1/live/e3dea0f5-37f2-4d79-ae58-490af3228070/streams/start/TEST-DEVICE-SN",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.agoraAppId",
+        "data.agoraChannel",
+        "data.agoraToken",
+        "data.agoraUid"
+      ],
+      "equals": {
+        "data.device_sn": "TEST-DEVICE-SN",
+        "data.dry_run": true,
+        "data.publish_enabled": false,
+        "data.published": false
+      }
+    }
+  },
+  {
+    "id": "runtime_infrastructure",
+    "name": "Runtime infrastructure reports MVP dry-run mode",
+    "method": "GET",
+    "path": "/sys/api/v1/runtime/infrastructure",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "equals": {
+        "data.mode": "mvp-dry-run",
+        "data.djiPublish": false
+      }
+    }
+  },
+  {
+    "id": "mqtt_status",
+    "name": "MQTT inbound listener reports subscriptions for dock onboarding",
+    "method": "GET",
+    "path": "/sys/api/v1/mqtt/status",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.enabled",
+        "data.configured",
+        "data.subscriptions"
+      ],
+      "equals": {
+        "data.enabled": true,
+        "data.configured": true
+      }
+    }
+  },
+  {
+    "id": "device_onboarding",
+    "name": "Device onboarding returns real server binding information",
+    "method": "GET",
+    "path": "/manage/api/v1/devices/e3dea0f5-37f2-4d79-ae58-490af3228070/onboarding",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.mqtt_gateway_display",
+        "data.mqtt_username",
+        "data.mqtt_password",
+        "data.organization_id",
+        "data.workspace_id",
+        "data.device_binding_code"
+      ],
+      "equals": {
+        "data.mqtt_gateway_display": "127.0.0.1:1883",
+        "data.mqtt_port": 1883,
+        "data.mqtt_protocol": "mqtt",
+        "data.mqtt_tls": false,
+        "data.mqtt_anonymous": false,
+        "data.mqtt_username": "system",
+        "data.mqtt_password_required": true,
+        "data.organization_id": "group-hbgc",
+        "data.workspace_id": "e3dea0f5-37f2-4d79-ae58-490af3228070",
+        "data.device_binding_code": "change-me"
+      }
+    }
+  },
+  {
+    "id": "control_drc_status",
+    "name": "Control DRC status is scoped and reports dry-run safety",
+    "method": "GET",
+    "path": "/control/api/v1/devices/7CTDLCE00AHS94/drc/status",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.preflight",
+        "data.control_mode"
+      ],
+      "equals": {
+        "data.dock_sn": "7CTDLCE00AHS94",
+        "data.preflight.publish_enabled": false
+      }
+    }
+  },
+  {
+    "id": "control_drc_connect",
+    "name": "Control DRC connect returns browser MQTT session information",
+    "method": "POST",
+    "path": "/control/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/drc/connect",
+    "auth": true,
+    "body": {
+      "dock_sn": "7CTDLCE00AHS94",
+      "client_id": "web-drc-api-case",
+      "expire_sec": 1800
+    },
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.mqtt_broker",
+        "data.drc_down_topic",
+        "data.drc_up_topic",
+        "data.username",
+        "data.preflight"
+      ],
+      "equals": {
+        "data.dock_sn": "7CTDLCE00AHS94",
+        "data.dry_run": true,
+        "data.publish_enabled": false
+      }
+    }
+  },
+  {
+    "id": "control_return_home_preview",
+    "name": "Control return-home preview builds a DJI services command without publishing",
+    "method": "POST",
+    "path": "/control/api/v1/devices/7CTDLCE00AHS94/jobs/return_home/preview",
+    "auth": true,
+    "body": {},
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.command.payload",
+        "data.preflight"
+      ],
+      "equals": {
+        "data.method": "return_home",
+        "data.status": "preview",
+        "data.dry_run": true,
+        "data.publish_enabled": false,
+        "data.published": false
+      }
+    }
+  },
+  {
+    "id": "control_payload_photo_command",
+    "name": "Control payload command normalizes camera photo take",
+    "method": "POST",
+    "path": "/control/api/v1/devices/7CTDLCE00AHS94/payload/commands",
+    "auth": true,
+    "body": {
+      "command": "camera_photo_take"
+    },
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.preflight"
+      ],
+      "equals": {
+        "data.method": "camera_photo_take",
+        "data.dry_run": true,
+        "data.publish_enabled": false,
+        "data.published": false
+      }
+    }
+  },
+  {
+    "id": "wayline_create_draft_gcj",
+    "name": "Wayline draft converts GCJ02 map points into WGS84 storage",
+    "method": "POST",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/drafts",
+    "auth": true,
+    "body": {
+      "wayline_id": "api-case-wayline-001",
+      "name": "API案例航线",
+      "project_id": "mayangbei",
+      "section_id": "section1",
+      "coordinate_system": "GCJ02",
+      "height": 120,
+      "speed": 8,
+      "points": [
+        {
+          "longitude": 113.99799902,
+          "latitude": 30.83158007,
+          "actions": [
+            {
+              "type": "take_photo",
+              "payload_index": "53-0-0"
+            }
+          ]
+        },
+        {
+          "longitude": 113.99829902,
+          "latitude": 30.83188007,
+          "actions": []
+        }
+      ]
+    },
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.points.0.display.longitude",
+        "data.points.0.display.latitude"
+      ],
+      "equals": {
+        "data.wayline_id": "api-case-wayline-001",
+        "data.coordinate_system": "WGS84",
+        "data.source_coordinate_system": "GCJ02",
+        "data.status": "draft",
+        "data.point_count": 2
+      }
+    }
+  },
+  {
+    "id": "wayline_build_kmz",
+    "name": "Wayline KMZ generation writes a DJI resource descriptor",
+    "method": "POST",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/drafts/api-case-wayline-001/build-kmz",
+    "auth": true,
+    "body": {},
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.url",
+        "data.fingerprint",
+        "data.object_key",
+        "data.file.url"
+      ],
+      "equals": {
+        "data.wayline_id": "api-case-wayline-001",
+        "data.status": "ready",
+        "data.issue_available": true,
+        "data.coordinate_system": "WGS84"
+      },
+      "min": {
+        "data.size": 1
+      }
+    }
+  },
+  {
+    "id": "wayline_list",
+    "name": "Wayline list includes built KMZ resources",
+    "method": "GET",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/waylines",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "list"
+      },
+      "equals": {
+        "data.0.wayline_id": "api-case-wayline-001"
+      }
+    }
+  },
+  {
+    "id": "wayline_mission_context",
+    "name": "Mission context exposes docks, waylines and dry-run safety",
+    "method": "GET",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/mission-context",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.docks",
+        "data.waylines",
+        "data.default_dock_sn"
+      ],
+      "equals": {
+        "data.publish_enabled": false,
+        "data.dry_run": true
+      }
+    }
+  },
+  {
+    "id": "wayline_task_preview",
+    "name": "Flight task preview builds flighttask_prepare without publishing",
+    "method": "POST",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/flight-tasks/preview",
+    "auth": true,
+    "body": {
+      "job_id": "api-case-job-preview",
+      "name": "API案例任务预览",
+      "wayline_id": "api-case-wayline-001",
+      "dock_sn": "7CTDLCE00AHS94",
+      "execute": true,
+      "rth_altitude": 120
+    },
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.prepare_payload.file.url",
+        "data.records.0.command.payload",
+        "data.preflight.items"
+      ],
+      "equals": {
+        "data.job.job_id": "api-case-job-preview",
+        "data.records.0.method": "flighttask_prepare",
+        "data.records.0.status": "preview",
+        "data.records.0.published": false,
+        "data.preflight.status": "blocked",
+        "data.preflight.ok": false,
+        "data.dry_run": true
+      }
+    }
+  },
+  {
+    "id": "wayline_task_create_dry_run",
+    "name": "Flight task create remains dry-run while control publishing is disabled",
+    "method": "POST",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/flight-tasks",
+    "auth": true,
+    "body": {
+      "job_id": "api-case-job-001",
+      "name": "API案例任务",
+      "wayline_id": "api-case-wayline-001",
+      "dock_sn": "7CTXN4N00B09T8",
+      "execute": false,
+      "rth_altitude": 120
+    },
+    "expect": {
+      "code": 0,
+      "exists": [
+        "data.resource.file.url",
+        "data.records.0.preflight",
+        "data.preflight.items"
+      ],
+      "equals": {
+        "data.job.job_id": "api-case-job-001",
+        "data.job.status": "dry-run",
+        "data.job.dock_sn": "7CTXN4N00B09T8",
+        "data.preflight.status": "warning",
+        "data.preflight.ok": true,
+        "data.records.0.method": "flighttask_prepare",
+        "data.records.0.published": false,
+        "data.publish_enabled": false
+      }
+    }
+  },
+  {
+    "id": "wayline_task_logs",
+    "name": "Flight task command logs are queryable",
+    "method": "GET",
+    "path": "/wayline/api/v1/workspaces/e3dea0f5-37f2-4d79-ae58-490af3228070/flight-tasks/api-case-job-001/logs",
+    "auth": true,
+    "expect": {
+      "code": 0,
+      "types": {
+        "data": "list"
+      },
+      "equals": {
+        "data.0.job_id": "api-case-job-001"
+      }
+    }
+  }
+]

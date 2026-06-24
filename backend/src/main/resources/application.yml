@@ -1,0 +1,88 @@
+server:
+  port: ${WRJ_SERVER_PORT:9004}
+
+debug: ${WRJ_SPRING_BOOT_DEBUG:false}
+
+logging:
+  level:
+    root: ${WRJ_LOG_LEVEL_ROOT:INFO}
+    org.springframework: ${WRJ_LOG_LEVEL_SPRING:INFO}
+    org.springframework.jdbc.core: ${WRJ_LOG_LEVEL_JDBC:WARN}
+    org.springframework.web: ${WRJ_LOG_LEVEL_WEB:INFO}
+
+spring:
+  application:
+    name: wrj-uav-backend
+  main:
+    banner-mode: off
+  datasource:
+    url: ${WRJ_DB_URL:jdbc:mysql://127.0.0.1:3306/wrj_mvp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${WRJ_DB_USERNAME:dji}
+    password: ${WRJ_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${WRJ_DB_POOL_SIZE:10}
+      minimum-idle: 1
+  redis:
+    host: ${WRJ_REDIS_HOST:127.0.0.1}
+    port: ${WRJ_REDIS_PORT:6379}
+    password: ${WRJ_REDIS_PASSWORD:}
+    database: ${WRJ_REDIS_DATABASE:0}
+    timeout: 2s
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+wrj:
+  jwt:
+    secret: ${WRJ_JWT_SECRET:change-me-before-production}
+    ttl-seconds: ${WRJ_JWT_TTL_SECONDS:86400}
+  default-user:
+    enabled: ${WRJ_DEFAULT_USER_ENABLED:true}
+    username: ${WRJ_DEFAULT_ADMIN_USERNAME:system}
+    password: ${WRJ_DEFAULT_ADMIN_PASSWORD:change-me}
+    user-id: ${WRJ_DEFAULT_ADMIN_USER_ID:system}
+    workspace-id: ${WRJ_DEFAULT_WORKSPACE_ID:e3dea0f5-37f2-4d79-ae58-490af3228070}
+    org-id: ${WRJ_DEFAULT_ORG_ID:group-hbgc}
+    user-type: ${WRJ_DEFAULT_USER_TYPE:1}
+  redis-state:
+    enabled: ${WRJ_REDIS_STATE_ENABLED:true}
+    namespace: ${WRJ_REDIS_NAMESPACE:}
+  live:
+    publish-enabled: ${WRJ_LIVE_PUBLISH_ENABLED:false}
+    allowed-sns: ${WRJ_LIVE_ALLOWED_SNS:}
+    publish-without-whitelist: ${WRJ_LIVE_PUBLISH_WITHOUT_WHITELIST:false}
+    agora:
+      app-id: ${WRJ_AGORA_APP_ID:}
+      app-certificate: ${WRJ_AGORA_APP_CERTIFICATE:}
+      token-expire-seconds: ${WRJ_AGORA_TOKEN_EXPIRE_SECONDS:3600}
+      privilege-expire-seconds: ${WRJ_AGORA_PRIVILEGE_EXPIRE_SECONDS:3600}
+  control:
+    publish-enabled: ${WRJ_CONTROL_PUBLISH_ENABLED:false}
+    allowed-sns: ${WRJ_CONTROL_ALLOWED_SNS:}
+    publish-without-whitelist: ${WRJ_CONTROL_PUBLISH_WITHOUT_WHITELIST:false}
+    drc-ws-host: ${WRJ_DRC_WS_HOST:${WRJ_PUBLIC_HOST:127.0.0.1}}
+    drc-ws-port: ${WRJ_DRC_WS_PORT:8083}
+    drc-ws-path: ${WRJ_DRC_WS_PATH:/mqtt}
+    drc-ws-tls: ${WRJ_DRC_WS_TLS:false}
+  wayline:
+    storage-root: ${WRJ_WAYLINE_STORAGE_ROOT:/opt/wrj-mvp/backend/waylines}
+    public-base-url: ${WRJ_WAYLINE_PUBLIC_BASE_URL:http://${WRJ_PUBLIC_HOST:127.0.0.1}/uav-new-api}
+  mqtt-inbound:
+    enabled: ${WRJ_MQTT_INBOUND_ENABLED:true}
+    broker-uri: ${WRJ_MQTT_INBOUND_URI:tcp://127.0.0.1:1883}
+    username: ${WRJ_MQTT_INBOUND_USERNAME:${WRJ_MQTT_USERNAME:change-me}}
+    password: ${WRJ_MQTT_INBOUND_PASSWORD:${WRJ_MQTT_PASSWORD:change-me}}
+    client-id: ${WRJ_MQTT_INBOUND_CLIENT_ID:wrj-uav-backend}
+    qos: ${WRJ_MQTT_INBOUND_QOS:0}
+    topics: ${WRJ_MQTT_INBOUND_TOPICS:thing/product/+/osd,thing/product/+/state,thing/product/+/status,thing/product/+/requests,thing/product/+/events,thing/product/+/services_reply,sys/product/+/status}
+  onboarding:
+    host: ${WRJ_PUBLIC_HOST:127.0.0.1}
+    mqtt-host: ${WRJ_MQTT_PUBLIC_HOST:${WRJ_PUBLIC_HOST:127.0.0.1}}
+    mqtt-port: ${WRJ_MQTT_PUBLIC_PORT:8883}
+    mqtt-protocol: ${WRJ_MQTT_PUBLIC_PROTOCOL:mqtts}
+    mqtt-tls: ${WRJ_MQTT_TLS:true}
+    mqtt-anonymous: ${WRJ_MQTT_ANONYMOUS:false}
+    mqtt-username: ${WRJ_MQTT_USERNAME:change-me}
+    mqtt-password: ${WRJ_MQTT_PASSWORD:change-me}
+    gateway-address: ${WRJ_MQTT_GATEWAY_ADDRESS:${WRJ_MQTT_PUBLIC_HOST:${WRJ_PUBLIC_HOST:127.0.0.1}}}
+    gateway-display: ${WRJ_MQTT_GATEWAY_DISPLAY:${WRJ_MQTT_PUBLIC_HOST:${WRJ_PUBLIC_HOST:127.0.0.1}}:8883}

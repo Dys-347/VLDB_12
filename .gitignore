@@ -1,0 +1,24 @@
+# Local runtime
+.env
+.env.*
+!.env.example
+*.log
+logs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/
+frontend/.agents/
+frontend/coverage/
+
+# Backend
+backend/target/
+backend/logs/
+backend/application-*.secret.yml
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+

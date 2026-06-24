@@ -1,0 +1,14 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "status": "UP",
+    "time": "2026-06-24T14:57:07.351878563+08:00",
+    "database": {
+      "manage_workspace": 1,
+      "manage_user": 0,
+      "biz_project": 1,
+      "manage_device": 0
+    }
+  }
+}

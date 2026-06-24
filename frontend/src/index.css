@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 22% 4%;
+    --foreground: 216 20% 93%;
+    --card: 216 24% 9%;
+    --card-foreground: 216 20% 93%;
+    --popover: 216 24% 9%;
+    --popover-foreground: 216 20% 93%;
+    --primary: 167 100% 39%;
+    --primary-foreground: 220 22% 4%;
+    --secondary: 213 22% 7%;
+    --secondary-foreground: 216 20% 93%;
+    --muted: 213 18% 14%;
+    --muted-foreground: 216 10% 47%;
+    --accent: 213 18% 14%;
+    --accent-foreground: 216 20% 93%;
+    --destructive: 4 100% 56%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 28% 18%;
+    --input: 210 28% 18%;
+    --ring: 167 100% 39%;
+    --radius: 0.5rem;
+    --sidebar-background: 216 24% 9%;
+    --sidebar-foreground: 216 20% 93%;
+    --sidebar-primary: 167 100% 39%;
+    --sidebar-primary-foreground: 220 22% 4%;
+    --sidebar-accent: 213 18% 14%;
+    --sidebar-accent-foreground: 216 20% 93%;
+    --sidebar-border: 210 28% 18%;
+    --sidebar-ring: 167 100% 39%;
+  }
+
+  body {
+    font-family: "Noto Sans SC", "Inter", system-ui, sans-serif;
+    background-color: #080A0E;
+    color: #E8ECF1;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-border-default;
+  }
+
+  /* Scrollbar styling for HUD panels */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0D1117;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1E2D3D;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2D4055;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: rgba(0, 201, 167, 0.3);
+    color: #E8ECF1;
+  }
+}
+
+@layer components {
+  /* Video scanline overlay effect */
+  .video-scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 201, 167, 0.03) 2px,
+      rgba(0, 201, 167, 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* HUD panel glass effect */
+  .hud-glass {
+    background: rgba(8, 10, 14, 0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Grid crosshair overlay */
+  .grid-crosshair::before,
+  .grid-crosshair::after {
+    content: "";
+    position: absolute;
+    background: rgba(0, 201, 167, 0.15);
+    pointer-events: none;
+  }
+
+  .grid-crosshair::before {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+  }
+
+  .grid-crosshair::after {
+    height: 1px;
+    width: 100%;
+    top: 50%;
+    left: 0;
+  }
+
+  /* Telemetry value flash animation */
+  .telemetry-flash {
+    animation: telemetry-flash 0.3s ease-out;
+  }
+
+  /* Map waypoint pulse */
+  .waypoint-pulse {
+    animation: waypoint-pulse 2s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .text-shadow-glow {
+    text-shadow: 0 0 8px rgba(0, 201, 167, 0.4);
+  }
+
+  .text-shadow-glow-green {
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+  }
+
+  .text-shadow-glow-red {
+    text-shadow: 0 0 8px rgba(255, 59, 48, 0.4);
+  }
+}
+
+/* Keyframes for telemetry flash */
+@keyframes telemetry-flash {
+  0% { color: #00C9A7; }
+  100% { color: #E8ECF1; }
+}
+
+

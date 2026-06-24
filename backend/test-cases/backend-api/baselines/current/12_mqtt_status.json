@@ -1,0 +1,29 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "enabled": true,
+    "configured": true,
+    "connected": true,
+    "broker_uri": "tcp://127.0.0.1:1883",
+    "brokerUri": "tcp://127.0.0.1:1883",
+    "username_configured": true,
+    "usernameConfigured": true,
+    "password_configured": true,
+    "passwordConfigured": true,
+    "subscriptions": [
+      "thing/product/+/osd",
+      "thing/product/+/state",
+      "thing/product/+/status",
+      "thing/product/+/requests",
+      "thing/product/+/events",
+      "thing/product/+/services_reply",
+      "sys/product/+/status"
+    ],
+    "message_count": 0,
+    "messageCount": 0,
+    "seen_devices": [],
+    "seenDevices": [],
+    "recent": []
+  }
+}

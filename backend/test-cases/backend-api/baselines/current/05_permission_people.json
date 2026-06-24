@@ -1,0 +1,15 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": [
+    {
+      "id": "system",
+      "username": "system",
+      "name": "系统管理员",
+      "role": "集团级管理员",
+      "workspaceId": "e3dea0f5-37f2-4d79-ae58-490af3228070",
+      "orgId": "group-hbgc",
+      "status": "active"
+    }
+  ]
+}
